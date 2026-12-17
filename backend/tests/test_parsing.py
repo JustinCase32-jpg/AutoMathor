@@ -1,8 +1,7 @@
-import pytest 
+import pytest
 import sympy as sp
 
 from app.parsing import ParseError, safe_parse
-
 
 
 def test_basic_arithmetic():
