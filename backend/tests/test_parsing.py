@@ -36,3 +36,9 @@ def test_basic_arithmetic():
                     def test_rejects_bad_input(bad):
                         with pytest.raises(ParseError):
                             safe_parse(bad)
+
+def test_no_builtins_available():
+    # Even if a name slipped past the allowlists, builtins must be unreachable.
+    from app.parsing import SAFE_GLOBALS
+    assert SAFE_GLOBALS["__builtins__"] == {}
+                            

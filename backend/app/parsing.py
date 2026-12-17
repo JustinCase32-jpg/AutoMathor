@@ -42,6 +42,17 @@ ALLOWED_NAMES = {
     "abs": sp.Abs,
 }
 
+# Names SymPy's generated code needs. Nothing else is available to eval.
+# "__builtins__": {} stops Python from silently adding open, __import__, etc.
+SAFE_GLOBALS: dict[str, object] = {
+    "__builtins__": {},
+    "Integer": sp.Integer,
+    "Float": sp.Float,
+    "Rational": sp.Rational,
+    "Symbol": sp.Symbol,
+    "Function": sp.Function,
+}
+
 TRANSFORMS = standard_transformations + (
     implicit_multiplication_application,
     convert_xor,  # makes ^ mean power instead of XOR
@@ -65,10 +76,10 @@ def safe_parse(text: str) -> sp.Expr:
             raise ParseError(f"Unknown name: '{name}'.")
 
     try:
-        return parse_expr(
+                return parse_expr(
             text,
             local_dict=ALLOWED_NAMES,
-            global_dict={},
+            global_dict=SAFE_GLOBALS,
             transformations=TRANSFORMS,
         )
     except Exception as exc:  # SymPy can raise SyntaxError, TypeError, TokenError...

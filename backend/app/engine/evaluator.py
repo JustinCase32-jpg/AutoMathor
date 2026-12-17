@@ -37,7 +37,7 @@ def _worker(text: str, queue: Any) -> None:
         )
     except ParseError as exc:
         queue.put(("parse_error", str(exc)))
-    except Exception as exc:
+    except Exception as exc:    # noqa: BLE001 - child must report every failure to the parent
         queue.put(("error", f"{type(exc).__name__}: {exc}"))
 
 
